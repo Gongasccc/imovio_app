@@ -18,6 +18,7 @@ import 'package:imovio/src/constants/app_sizes.dart';
 import 'package:imovio/src/features/authentication/data/firebase_auth_repository.dart';
 import 'package:imovio/src/features/settings/data/settings_repository.dart';
 import 'package:imovio/src/features/settings/domain/user_settings.dart';
+import 'package:imovio/src/features/whatsapp/presentation/whatsapp_inbox_screen.dart';
 import 'package:imovio/src/routing/app_router.dart';
 import 'package:imovio/src/utils/dialogs.dart';
 
@@ -85,14 +86,32 @@ class SettingsScreen extends ConsumerWidget {
                   title: 'Comunicação',
                   icon: Icons.forum_outlined,
                   padding: const EdgeInsets.fromLTRB(20, 20, 8, 8),
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.text_snippet_outlined),
-                    title: const Text('Modelos de mensagens'),
-                    subtitle: const Text(
-                        'WhatsApp, SMS e email com os dados preenchidos'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => context.pushNamed(AppRoute.templates.name),
+                  child: Column(
+                    children: [
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.text_snippet_outlined),
+                        title: const Text('Modelos de mensagens'),
+                        subtitle: const Text(
+                            'WhatsApp, SMS e email com os dados preenchidos'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => context.pushNamed(AppRoute.templates.name),
+                      ),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.chat_bubble_outline),
+                        title: const Text('Conversas WhatsApp'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () {
+                          final uid = ref.read(currentUidProvider);
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => WhatsAppInboxScreen(uid: uid),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
                 gapH16,
