@@ -10,12 +10,19 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // A função escreve as mensagens. Apenas o utilizador destinatário pode lê-las.
+    // A conta técnica pode aceder apenas à caixa que o administrador lhe atribuiu.
+    function whatsappWorker(uid) {
+      return signedIn()
+        && get(/databases/$(database)/documents/whatsappWorkers/$(request.auth.uid)).data.inboxUid == uid;
+    }
+
     match /whatsappInboxes/{uid}/conversations/{conversationId} {
-      allow read: if signedIn() && request.auth.uid == uid;
+      allow read: if (signedIn() && request.auth.uid == uid) || whatsappWorker(uid);
+      allow create, update: if whatsappWorker(uid);
 
       match /messages/{messageId} {
-        allow read: if signedIn() && request.auth.uid == uid;
+        allow read: if (signedIn() && request.auth.uid == uid) || whatsappWorker(uid);
+        allow create: if whatsappWorker(uid);
       }
     }
 

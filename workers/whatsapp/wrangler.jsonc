@@ -1,0 +1,8 @@
+{
+  "name": "imovio-whatsapp",
+  "main": "webhook.mjs",
+  "compatibility_date": "2026-11-29",
+  "vars": {
+    "FIREBASE_PROJECT_ID": "realestateapp-43e70"
+  }
+}
